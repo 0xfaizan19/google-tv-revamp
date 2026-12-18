@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV revamp checklist</title>
+<meta name="claude:search" content="A checklist of switches for revamping a Google TV home screen: a new ad-free launcher, built-in apps to turn off, menu animation speed and sharper menus. Flip each switch on or off and the choices are saved for Claude to apply. Looks like a settings panel on a dark TV-style background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--band:light-dark(#4fb3e8,#12304d);--ink:light-dark(#10223a,#e8eef6);--mute:light-dark(#4a5a70,#9fb0c4);--line:light-dark(#dbe3ec,#1f3550);--card:light-dark(#f4f8fc,#102238);--acc:#ff7a1a;--on:light-dark(#10223a,#4fb3e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#10223a;padding:32px 16px 28px}
+:root[data-theme=dark] header{color:#e8eef6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{color:#e8eef6}}
+.wrap{max-width:860px;margin:0 auto}
+h1{font:600 clamp(32px,6vw,48px)/1.05 Outfit,sans-serif;margin:0 0 10px}
+header p{margin:0;max-width:62ch}
+.stat{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px;font-weight:600}
+.stat b{font:600 28px/1 Outfit,sans-serif;display:block}
+main{padding:8px 16px 120px}
+h2{font:600 24px/1.2 Outfit,sans-serif;margin:36px 0 4px}
+.lead{color:var(--mute);margin:0 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.row h3{font-size:16px;margin:0 0 2px;font-weight:600}
+.row p{margin:0;color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);margin-left:6px}
+.sw{position:relative;width:60px;height:34px;flex:none}
+.sw input{appearance:none;margin:0;width:60px;height:34px;border-radius:17px;background:var(--line);cursor:pointer;transition:background .15s}
+.sw input:checked{background:var(--on)}
+.sw input::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px #0004}
+.sw input:checked::after{transform:translateX(26px)}
+.sw input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px;background:var(--bg)}
+.seg input{accent-color:var(--acc);width:18px;height:18px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px}
+.bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#status{color:var(--mute);font-size:14px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:10px;border:0;background:var(--acc);color:#10223a;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Google TV revamp</h1>
+<p>Turn each change on or off. Your choices save as you go. When you're happy, press “Ready” and tell Claude in chat. Nothing changes on the TV until then.</p>
+<div class="stat"><span><b id="nOn">–</b>changes on</span><span><b id="nOff">–</b>left as is</span></div>
+</div></header>
+<main><div class="wrap" id="list"></div></main>
+<div class="bar"><div class="wrap"><span id="status">Connecting…</span><button id="ready" type="button">Ready, apply these</button></div></div>
+<script>
+{
+const G=[
+ {t:"Home screen",d:"Swap Google TV's ad-filled home for Projectivy Launcher, a clean ad-free one from the Play Store.",items:[
+  {id:"launcher_install",n:"Install Projectivy Launcher",p:"I open its Play Store page on the TV; you press Install with the remote.",on:true},
+  {id:"launcher_default",n:"Make it the Home button default",p:"Home goes to the new launcher. Switch back any time.",on:true},
+  {id:"launcher_disable_google",n:"Turn off Google TV's own home",p:"Stops it popping back. Google TV still works for apps and settings.",on:false,tag:"optional"}
+ ]},
+ {t:"Declutter",d:"Each app is turned off, not deleted. Any of them can be turned back on in one step.",items:[
+  {id:"off_channelplus",n:"TCL Channel Plus",p:"Free ad-supported channels with promo tiles.",on:true},
+  {id:"off_tclhome",n:"TCL home recommendations",p:"TCL's suggested-content service behind the home screen.",on:true},
+  {id:"off_messagebox",n:"TCL message box",p:"Pop-up promos and TCL notices.",on:true},
+  {id:"off_gamebar",n:"TCL Game Bar",p:"Game overlay. Leave on if you game on this TV.",on:true},
+  {id:"off_alexa",n:"Alexa built-in",p:"Amazon voice assistant. Google Assistant stays.",on:true},
+  {id:"off_exhibit",n:"Store demo mode",p:"Showroom demo app.",on:true},
+  {id:"off_esticker",n:"Store promo stickers",p:"Showroom feature labels.",on:true},
+  {id:"off_hotelmenu",n:"Hotel menu",p:"Hotel-room mode.",on:true},
+  {id:"off_usercenter",n:"TCL account center",p:"TCL sign-in and account prompts.",on:true},
+  {id:"off_browser",n:"TCL web browser",p:"Rarely used on a TV.",on:false},
+  {id:"off_playgames",n:"Google Play Games",p:"Game hub prompts.",on:true},
+  {id:"off_feedback",n:"Google feedback",p:"Background feedback reporter.",on:true},
+  {id:"off_prime",n:"Amazon Prime Video",p:"Pre-installed. Leave on if you watch Prime.",on:false},
+  {id:"off_netflix",n:"Netflix",p:"Pre-installed. Leave on if you watch Netflix.",on:false},
+  {id:"off_ytmusic",n:"YouTube Music",p:"Pre-installed. You have Spotify.",on:false}
+ ]},
+ {t:"Sharper menus",d:"Menus are drawn at 1080p and stretched to your 4K panel.",items:[
+  {id:"ui_4k",n:"Draw menus at full 4K",p:"Crisper text and icons at the same size. A few apps may look off; undo is one command.",on:true}
+ ]}
+];
+const def={},ids=[];G.forEach(g=>g.items.forEach(i=>{def[i.id]=i.on;ids.push(i.id)}));def.speed="0.5";
+let state={...def},db=null,ref=null,loaded=false;
+const L=document.getElementById("list"),S=document.getElementById("status");
+const sw=i=>`<div class="row"><div><h3>${i.n}${i.tag?`<span class="tag">${i.tag}</span>`:""}</h3><p>${i.p}</p></div><span class="sw"><input type="checkbox" id="${i.id}" aria-label="${i.n}"></span></div>`;
+L.innerHTML=G.map(g=>`<h2>${g.t}</h2><p class="lead">${g.d}</p>${g.items.map(sw).join("")}`).join("")+
+`<h2>Speed</h2><p class="lead">How fast menus open and slide. Normal is 1×.</p><div class="row"><div><h3>Animation speed</h3><p>Faster feels snappier; Off is instant.</p></div></div>
+<div class="seg" role="radiogroup" aria-label="Animation speed">${[["1","Normal (no change)"],["0.5","Twice as fast"],["0","Off (instant)"]].map(([v,l])=>`<label><input type="radio" name="speed" id="speed_${v.replace(".","")}" value="${v}">${l}</label>`).join("")}</div>`;
+function paint(){ids.forEach(id=>{document.getElementById(id).checked=!!state[id]});document.querySelectorAll("[name=speed]").forEach(r=>r.checked=r.value===state.speed);
+ const on=ids.filter(id=>state[id]).length+(state.speed!=="1"?1:0);document.getElementById("nOn").textContent=on;document.getElementById("nOff").textContent=ids.length+1-on}
+paint();
+async function save(ready){if(!ref||!loaded){S.textContent="Not saved: couldn't reach storage. Tell Claude your picks in chat.";return}
+ try{await ref.set({...state,ready:!!ready,savedAt:new Date().toLocaleString()});S.textContent=ready?"Ready. Now tell Claude in chat to go ahead.":"Saved."}catch(e){S.textContent="Couldn't save. Try again."}}
+L.addEventListener("change",e=>{const t=e.target;if(t.name==="speed")state.speed=t.value;else if(t.id in def)state[t.id]=t.checked;paint();save(false)});
+document.getElementById("ready").addEventListener("click",()=>save(true));
+(async()=>{const tm=setTimeout(()=>{if(!loaded)S.textContent="Storage is slow to answer. Your switches still work here."},10000);
+ try{db=await window.claude?.use?.("db");if(!db){clearTimeout(tm);S.textContent="Saving isn't available here. Tell Claude your picks in chat.";return}
+  ref=db.doc("choices/main");const s=await ref.get();clearTimeout(tm);loaded=true;
+  if(s.exists){const d=s.data();ids.forEach(id=>{if(id in d)state[id]=!!d[id]});if(d.speed!=null)state.speed=String(d.speed);S.textContent=d.ready?"Marked ready. Change anything to update.":"Loaded your saved picks."}
+  else S.textContent="Defaults shown. Flip anything to save.";paint()}catch(e){clearTimeout(tm);S.textContent="Couldn't load saved picks."}})();
+}
+</script>
+</body>
+</html>
